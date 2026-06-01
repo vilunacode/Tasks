@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Ticket-System starten",
+      "type": "shell",
+      "command": "python3 -m http.server 8080 --directory /workspaces/Tasks",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
+    },
+    {
+      "label": "Änderungen veröffentlichen",
+      "type": "shell",
+      "command": "git add -A && git diff --cached --quiet && echo 'Keine Änderungen.' || (git commit -m \"Update $(date '+%Y-%m-%d %H:%M')\" && git push origin main && echo 'Erfolgreich veröffentlicht.')",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      }
+    }
+  ]
+}
